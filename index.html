@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="فندق لرعاية الكلاب يقدم إقامة آمنة ومريحة مع برامج يومية وخدمات متكاملة." />
+  <meta name="keywords" content="رعاية الكلاب, فندق الكلاب, Loving Homes, إقامة آمنة, خدمات بيطرية" />
+  <meta name="author" content="Loving Homes" />
+  <title>loving homes | الرئيسية</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="topbar-brand" href="index.html">
+        <img src="media/logo.png" alt="شعار loving homes" />
+      </a>
+
+      <div class="topbar-actions">
+        <a class="btn btn-sm btn-primary" href="contact.html">احجز الآن</a>
+        <button class="drawer-toggle" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false" title="القائمة">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <aside id="drawer" class="drawer" aria-label="القائمة الجانبية">
+    <div class="drawer-head">
+      <div class="head-top">
+        <a class="drawer-brand" href="index.html">
+          <span>loving homes</span>
+        </a>
+        <button class="icon-btn" type="button" data-drawer-close title="إغلاق">✕</button>
+      </div>
+
+      <div class="drawer-controls">
+        <button id="darkToggle" class="icon-btn" type="button" title="تبديل الوضع">☀️</button>
+        <button id="fontDec" class="icon-btn" type="button" title="تصغير الخط">-A</button>
+        <button id="fontInc" class="icon-btn" type="button" title="تكبير الخط">+A</button>
+        <button id="translateBtn" class="icon-btn" type="button" title="ترجمة الصفحة">🌐</button>
+        <button id="readBtn" class="icon-btn" type="button" title="اقرأ الصفحة">🔊</button>
+      </div>
+
+      <div id="google_translate_element" class="translate"></div>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="index.html" aria-current="page" class="active">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="facilities.html">مرافق الفندق</a>
+      <a href="packages.html">الحزم</a>
+      <a href="faq.html">الأسئلة الشائعة</a>
+      <a href="reviews.html">آراء العملاء</a>
+      <a href="contact.html" class="cta">الحجز والتواصل</a>
+    </nav>
+  </aside>
+
+  <!-- Page -->
+  <main class="page">
+    <div class="container">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <a class="brand" href="index.html">
+          <img src="media/logo.png" alt="loving homes" />
+          <span>loving homes</span>
+        </a>
+        <span class="muted">رعاية آمنة ومريحة لكلبك</span>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero-section">
+        <div class="hero-content card">
+          <div class="hero-text">
+            <span class="eyebrow">رعاية يومية باهتمام حقيقي</span>
+            <h1>راحة وأمان لكلبك، حتى وأنت بعيد</h1>
+            <p>
+              إقامة نظيفة، متابعة يومية، وبرامج مناسبة لراحة كلبك ونشاطه
+              داخل بيئة آمنة ومريحة تمنحك راحة بال كاملة.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="contact.html">احجز الآن</a>
+              <a class="btn btn-secondary" href="packages.html">استعرض الحزم</a>
+            </div>
+
+            <div class="hero-highlights">
+              <span>متابعة يومية</span>
+              <span>بيئة آمنة</span>
+              <span>نظافة عالية</span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <video class="hero-video" autoplay muted loop playsinline>
+              <source src="media/home-video.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick features -->
+      <section class="section">
+        <div class="mini-features">
+          <div class="mini-feature card">
+            <span class="mini-icon">🛡️</span>
+            <div>
+              <h3>أمان أولًا</h3>
+              <p>بيئة مجهزة ومتابعة مستمرة لتقليل المخاطر قدر الإمكان.</p>
+            </div>
+          </div>
+
+          <div class="mini-feature card">
+            <span class="mini-icon">🧼</span>
+            <div>
+              <h3>نظافة وصحة</h3>
+              <p>تنظيف دوري واهتمام يومي براحة الكلاب وصحتها.</p>
+            </div>
+          </div>
+
+          <div class="mini-feature card">
+            <span class="mini-icon">📷</span>
+            <div>
+              <h3>تحديثات واضحة</h3>
+              <p>تواصل مستمر ومتابعة تطمّنك على كلبك أثناء الإقامة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main features -->
+      <section class="section">
+        <div class="section-head">
+          <span class="section-kicker">خدماتنا</span>
+          <h2 class="section-title">ماذا نقدم لكلبك؟</h2>
+          <p class="section-text">
+            خدمات مصممة لتوفير الراحة، النشاط، والرعاية داخل تجربة إقامة أكثر جودة واحترافية.
+          </p>
+        </div>
+
+        <div class="grid features-grid">
+          <article class="feature card">
+            <div class="badge">🏠</div>
+            <h3>إقامة مريحة</h3>
+            <p>غرف نظيفة ومريحة مع أجواء هادئة ومتابعة طوال فترة الإقامة.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="badge">🎾</div>
+            <h3>نشاط وتفاعل</h3>
+            <p>جلسات لعب وحركة مناسبة لعمر الكلب وسلوكه ضمن بيئة آمنة.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="badge">🩺</div>
+            <h3>متابعة صحية</h3>
+            <p>مراقبة يومية وتسجيل ملاحظات والتواصل عند الحاجة.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-banner card">
+        <div>
+          <h2>جاهز تحجز إقامة مريحة وآمنة لكلبك؟</h2>
+          <p>اختر الحزمة المناسبة وأرسل طلبك خلال دقائق.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">ابدأ الحجز</a>
+      </section>
+
+      <footer class="footer">© loving homes</footer>
+    </div>
+  </main>
+
+</body>
+</html>

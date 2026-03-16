@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="اتصل بنا أو احجز رعاية لكلبك بسهولة عبر نموذج الحجز." />
+  <meta name="keywords" content="اتصال, حجز, نموذج, Loving Homes" />
+  <meta name="author" content="Loving Homes" />
+  <title>loving homes | الحجز والتواصل</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <button class="drawer-toggle" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false">☰</button>
+      <a class="topbar-brand" href="index.html">
+        <img src="media/logo.png" alt="شعار loving homes" />
+      </a>
+
+    </div>
+  </div>
+
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+  <aside id="drawer" class="drawer" aria-label="القائمة الجانبية">
+    <div class="drawer-head">
+      <div class="head-top">
+        <a class="drawer-brand" href="index.html">
+          <span>loving homes</span>
+        </a>
+        <button class="icon-btn" type="button" data-drawer-close title="إغلاق">✕</button>
+      </div>
+            <div class="drawer-controls">
+        <button id="darkToggle" class="icon-btn" type="button" title="تبديل الوضع">☀️</button>
+        <button id="fontDec" class="icon-btn" type="button" title="تصغير الخط">-A</button>
+        <button id="fontInc" class="icon-btn" type="button" title="تكبير الخط">+A</button>
+        <button id="translateBtn" class="icon-btn" type="button" title="ترجمة الصفحة">🌐</button>
+        <button id="readBtn" class="icon-btn" type="button" title="اقرأ الصفحة">🔊</button>
+      </div>
+      <div id="google_translate_element" class="translate"></div>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="facilities.html">مرافق الفندق</a>
+      <a href="packages.html">الحزم</a>
+      <a href="faq.html">الأسئلة الشائعة</a>
+      <a href="reviews.html">آراء العملاء</a>
+      <a href="contact.html" aria-current="page" class="active cta">الحجز والتواصل</a>
+    </nav>
+  </aside>
+
+  <main class="page" id="contact">
+    <div class="container">
+      <div class="page-head">
+        <a class="brand" href="index.html">
+          <img src="media/logo.png" alt="loving homes" />
+          <span>الحجز والتواصل</span>
+        </a>
+        <span class="muted">ارسل طلبك بسهولة</span>
+      </div>
+
+      <section class="card card-pad">
+        <h2 class="section-title">نموذج الحجز</h2>
+
+        <form id="bookingForm" class="form">
+          <div class="field">
+            <label for="name">الاسم</label>
+            <input id="name" name="name" type="text" placeholder="اسمك" required />
+          </div>
+
+          <div class="field">
+            <label for="phone">رقم الجوال</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="05xxxxxxxx"
+              inputmode="numeric"
+              autocomplete="tel"
+              required
+              aria-describedby="phoneError"
+            />
+            <small id="phoneError" class="muted" style="display:none; margin-top:6px;"></small>
+          </div>
+
+          <div class="field">
+            <label for="dog">اسم الكلب / السلالة</label>
+            <input id="dog" name="dog" type="text" placeholder="مثال: لولو - بوميرانيان" />
+          </div>
+
+          <div class="field">
+  <label for="package">اختر الحزمة</label>
+  <select id="package" name="package" required>
+    <option value="">اختر</option>
+    <option value="economic">اقتصادية</option>
+    <option value="classic">كلاسيكية</option>
+    <option value="premium">مميزة</option>
+  </select>
+  <small class="error" aria-live="polite"></small>
+</div>
+
+          <div class="field">
+            <label for="days">عدد الأيام</label>
+            <input id="days" name="days" type="number" min="1" value="1" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <fieldset class="field">
+            <legend>خدمات إضافية</legend>
+            <label><input type="checkbox" name="extras" value="grooming" data-price="10" /> حلاقة (10)</label><br/>
+            <label><input type="checkbox" name="extras" value="delivery" data-price="8" /> توصيل (8)</label><br/>
+            <label><input type="checkbox" name="extras" value="vet" data-price="15" /> متابعة بيطرية (15)</label>
+          </fieldset>
+
+          <div class="field">
+            <strong>السعر الإجمالي (بالدولار الهونغ كونغي): <span id="totalPrice">0</span> HKD</strong>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="notes">ملاحظات</label>
+            <textarea id="notes" name="notes" placeholder="أي ملاحظات مهمة؟ (حساسية/دواء/سلوك...)"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">إرسال الطلب</button>
+            <a class="btn btn-accent" href="index.html">رجوع للرئيسية</a>
+          </div>
+        </form>
+      </section>
+
+      <section class="section">
+        <div class="card card-pad">
+          <h2 class="section-title">طرق التواصل</h2>
+          <ul class="list">
+            <li>واتساب: <span class="muted">ضع رقمك هنا</span></li>
+            <li>انستغرام: <span class="muted">@lovingholmes</span></li>
+            <li>الموقع: <span class="muted">ضع العنوان هنا</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer">© loving homes</footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("bookingForm");
+      const phone = document.getElementById("phone");
+      const phoneError = document.getElementById("phoneError");
+      const packageSel = document.getElementById("package");
+      const daysInput = document.getElementById("days");
+      const extrasCheckboxes = document.querySelectorAll('input[name="extras"]');
+      const totalPriceEl = document.getElementById('totalPrice');
+      const fieldErrors = form.querySelectorAll('.error');
+
+      // الأسعار الأصلية بالريال السعودي
+      const prices = { economic:20, classic:35, premium:50 };
+      // معدل تحويل من الريال إلى دولار هونج كونغي (يمكن تعديله حسب السعر السائد)
+      const rateHKD = 2.0; // مثال: 1 ريال = 2 HKD
+
+      function showPhoneError(msg) {
+        phoneError.textContent = msg;
+        phoneError.style.display = "block";
+        phoneError.style.color = "crimson";
+      }
+
+      function clearPhoneError() {
+        phoneError.textContent = "";
+        phoneError.style.display = "none";
+        phoneError.style.color = "";
+      }
+
+      // منع الحروف والرموز: يسمح فقط بالأرقام
+      phone.addEventListener("input", () => {
+        const original = phone.value;
+        const digitsOnly = original.replace(/\D/g, ""); // يحذف أي شيء غير رقم
+
+        if (original !== digitsOnly) {
+          phone.value = digitsOnly;
+          showPhoneError("رقم الجوال يجب أن يحتوي على أرقام فقط.");
+        } else {
+          clearPhoneError();
+        }
+      });
+
+      // تحقق إضافي عند الخروج من الحقل
+      phone.addEventListener("blur", () => {
+        if (!phone.value) return;
+
+        // مثال شائع في السعودية: يبدأ بـ 05 وطوله 10 أرقام
+        // إذا ما بدك هذا الشرط احكيلي وأشيله.
+        if (!/^05\d{8}$/.test(phone.value)) {
+          showPhoneError("اكتب رقم صحيح مثل: 05XXXXXXXX (10 أرقام).");
+        } else {
+          clearPhoneError();
+        }
+      });
+
+      // update total price
+      function updatePrice(){
+        let packageVal = packageSel.value;
+        let days = parseInt(daysInput.value,10) || 0;
+        let tot = 0;
+        if(prices[packageVal]) tot += prices[packageVal]*days;
+        extrasCheckboxes.forEach(cb=>{
+          if(cb.checked) tot += parseInt(cb.dataset.price,10)||0;
+        });
+        // تحويل الريال إلى HKD
+        const totHKD = tot * rateHKD;
+        totalPriceEl.textContent = totHKD.toFixed(2);
+      }
+      packageSel.addEventListener('change', updatePrice);
+      daysInput.addEventListener('input', updatePrice);
+      extrasCheckboxes.forEach(cb=>cb.addEventListener('change', updatePrice));
+      updatePrice();
+
+      // تأكيد قبل الإرسال + منع الإرسال إذا الرقم غلط
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // validate simple required fields
+        fieldErrors.forEach(err=>err.textContent='');
+        let valid = true;
+        if(!packageSel.value){
+          packageSel.nextElementSibling.textContent='اختر حزمة';
+          valid=false;
+        }
+        if(!daysInput.value || daysInput.value<1){
+          daysInput.nextElementSibling.textContent='أدخل عدد أيام صالح';
+          valid=false;
+        }
+
+        // phone checks
+        if (!/^\d+$/.test(phone.value)) {
+          showPhoneError("رقم الجوال يجب أن يحتوي على أرقام فقط.");
+          phone.focus();
+          valid=false;
+        }
+        if (!/^05\d{8}$/.test(phone.value)) {
+          showPhoneError("اكتب رقم صحيح مثل: 05XXXXXXXX (10 أرقام).");
+          phone.focus();
+          valid=false;
+        }
+        if(!valid) return;
+        clearPhoneError();
+
+        const summary = `حزم\n- ${packageSel.options[packageSel.selectedIndex].text}\n` +
+                        `أيام: ${daysInput.value}\n` +
+                        `الخدمات الإضافية: ${[...extrasCheckboxes].filter(c=>c.checked).map(c=>c.parentElement.textContent.trim()).join(', ')||'لا شيء'}\n` +
+                        `السعر النهائي: ${totalPriceEl.textContent} HKD`;
+        const ok = confirm("تفاصيل الحجز:\n"+summary+"\n\nتأكيد الإرسال؟");
+        if (!ok) return;
+
+        alert("تم إرسال طلبك ✅");
+        form.reset();
+        updatePrice();
+      });
+    })();
+  </script>
+
+</body>
+</html>
+
+
+

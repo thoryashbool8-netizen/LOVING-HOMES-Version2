@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="اطلع على آراء العملاء وأضف تقييمك لتجربة Loving Homes." />
+  <meta name="keywords" content="آراء العملاء, تقييمات, Loving Homes, مراجعات" />
+  <meta name="author" content="Loving Homes" />
+  <title>loving homes | آراء العملاء</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <button class="drawer-toggle" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false" title="القائمة">☰</button>
+      <a class="topbar-brand" href="index.html">
+        <img src="media/logo.png" alt="شعار loving homes" />
+      </a>
+      <div id="google_translate_element" class="translate"></div>
+    </div>
+  </div>
+
+  <!-- Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+  <aside id="drawer" class="drawer" aria-label="القائمة الجانبية">
+    <div class="drawer-head">
+      <div class="head-top">
+        <a class="drawer-brand" href="index.html">
+          <span>loving homes</span>
+        </a>
+        <button class="icon-btn" type="button" data-drawer-close title="إغلاق">✕</button>
+      </div>
+            <div class="drawer-controls">
+        <button id="darkToggle" class="icon-btn" type="button" title="تبديل الوضع">☀️</button>
+        <button id="fontDec" class="icon-btn" type="button" title="تصغير الخط">-A</button>
+        <button id="fontInc" class="icon-btn" type="button" title="تكبير الخط">+A</button>
+        <button id="translateBtn" class="icon-btn" type="button" title="ترجمة الصفحة">🌐</button>
+        <button id="readBtn" class="icon-btn" type="button" title="اقرأ الصفحة">🔊</button>
+      </div>
+      <div id="google_translate_element" class="translate"></div></div>
+
+    <nav class="drawer-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="facilities.html">مرافق الفندق</a>
+      <a href="packages.html">الحزم</a>
+      <a href="faq.html">الأسئلة الشائعة</a>
+      <a href="reviews.html" aria-current="page" class="active">آراء العملاء</a>
+      <a href="contact.html" class="cta">الحجز والتواصل</a>
+    </nav>
+  </aside>
+
+  <!-- Page -->
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <a class="brand" href="index.html">
+          <img src="media/logo.png" alt="loving homes" />
+          <span>آراء العملاء</span>
+        </a>
+        <span class="muted">تعرف على تقييمات من زبائننا</span>
+      </div>
+
+      <!-- Reviews list -->
+      <section class="card card-pad" id="reviewsSection">
+        <h2 class="section-title">آراء العملاء</h2>
+        <div id="reviewsList" class="list"></div>
+      </section>
+
+      <!-- Filter -->
+      <section class="card card-pad">
+        <label for="filterStars">فلتر حسب النجوم:</label>
+        <select id="filterStars">
+          <option value="all">الكل</option>
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★</option>
+          <option value="3">★★★</option>
+          <option value="2">★★</option>
+          <option value="1">★</option>
+        </select>
+      </section>
+
+      <!-- Add review form -->
+      <section class="card card-pad">
+        <h2 class="section-title">أضف تقييمك</h2>
+        <form id="reviewForm" novalidate>
+          <div class="field">
+            <label for="revName">الاسم</label>
+            <input id="revName" name="revName" type="text" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="revStars">التقييم (1-5)</label>
+            <select id="revStars" name="revStars" required>
+              <option value="">اختر</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="revText">التعليق</label>
+            <textarea id="revText" name="revText" required></textarea>
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">أرسل التقييم</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="hero-actions">
+        <a class="btn btn-primary" href="contact.html">احجز الآن</a>
+      </section>
+
+      <footer class="footer">© loving homes</footer>
+    </div>
+  </main>
+
+  <!-- Page-specific JS (reviews) -->
+  <script>
+    const lsKey = 'lh_reviews';
+    const reviewsListEl = document.getElementById('reviewsList');
+    const filterEl = document.getElementById('filterStars');
+
+    function loadReviews() {
+      return JSON.parse(localStorage.getItem(lsKey) || '[]');
+    }
+
+    function saveReviews(reviews) {
+      localStorage.setItem(lsKey, JSON.stringify(reviews));
+    }
+
+    function renderReviews() {
+      const all = loadReviews();
+      const filter = filterEl.value;
+
+      const shown = (filter === 'all')
+        ? all
+        : all.filter(r => String(r.stars) === String(filter));
+
+      reviewsListEl.innerHTML = shown.map(r => `
+        <div class="card card-pad" style="margin-bottom:8px;">
+          <strong>${escapeHtml(r.name)}</strong> - ${'★'.repeat(Number(r.stars))}
+          <br>${escapeHtml(r.text)}
+          <br><small class="muted">${escapeHtml(r.date)}</small>
+        </div>
+      `).join('') || '<p>لا توجد تقييمات بعد.</p>';
+    }
+
+    // بسيط لتفادي إدخال HTML داخل التعليقات
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    filterEl.addEventListener('change', renderReviews);
+
+    document.getElementById('reviewForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('revName');
+      const stars = document.getElementById('revStars');
+      const text = document.getElementById('revText');
+
+      let valid = true;
+      [name, stars, text].forEach(inp => {
+        const err = inp.nextElementSibling;
+        if (!inp.value) {
+          err.textContent = 'هذا الحقل مطلوب';
+          valid = false;
+        } else {
+          err.textContent = '';
+        }
+      });
+
+      if (!valid) return;
+
+      const reviews = loadReviews();
+      reviews.push({
+        name: name.value.trim(),
+        stars: stars.value,
+        text: text.value.trim(),
+        date: new Date().toLocaleDateString('ar')
+      });
+
+      saveReviews(reviews);
+      renderReviews();
+      e.target.reset();
+      alert('تم إرسال تقييمك بنجاح ✅');
+    });
+
+    // أول تحميل
+    renderReviews();
+  </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="الأسئلة الشائعة وسياسات الفندق مهمة لمعرفة تفاصيل الحجز والحضور." />
+  <meta name="keywords" content="الأسئلة الشائعة, سياسات, Loving Homes, حجز" />
+  <meta name="author" content="Loving Homes" />
+  <title>loving homes | الأسئلة الشائعة وسياسات الفندق</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <button class="drawer-toggle" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false" title="القائمة">☰</button>
+      <a class="topbar-brand" href="index.html">
+        <img src="media/logo.png" alt="شعار loving homes" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+  <aside id="drawer" class="drawer" aria-label="القائمة الجانبية">
+    <div class="drawer-head">
+      <div class="head-top">
+        <a class="drawer-brand" href="index.html">
+          <span>loving homes</span>
+        </a>
+        <button class="icon-btn" type="button" data-drawer-close title="إغلاق">✕</button>
+      </div>
+            <div class="drawer-controls">
+        <button id="darkToggle" class="icon-btn" type="button" title="تبديل الوضع">☀️</button>
+        <button id="fontDec" class="icon-btn" type="button" title="تصغير الخط">-A</button>
+        <button id="fontInc" class="icon-btn" type="button" title="تكبير الخط">+A</button>
+        <button id="translateBtn" class="icon-btn" type="button" title="ترجمة الصفحة">🌐</button>
+        <button id="readBtn" class="icon-btn" type="button" title="اقرأ الصفحة">🔊</button>
+      </div>
+      <div id="google_translate_element" class="translate"></div></div>
+
+    <nav class="drawer-nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="facilities.html">مرافق الفندق</a>
+      <a href="packages.html">الحزم</a>
+      <a href="faq.html" aria-current="page" class="active">الأسئلة الشائعة</a>
+      <a href="reviews.html">آراء العملاء</a>
+      <a href="contact.html" class="cta">الحجز والتواصل</a>
+    </nav>
+  </aside>
+
+  <!-- Page -->
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <a class="brand" href="index.html">
+          <img src="media/logo.png" alt="loving homes" />
+          <span>الأسئلة الشائعة وسياسات الفندق</span>
+        </a>
+        <span class="muted">تعرف على كل ما يهمك قبل الحجز</span>
+      </div>
+
+      <!-- FAQs Accordion -->
+      <section class="card card-pad faq-container">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <details>
+          <summary>ما ساعات عمل الفندق؟</summary>
+          <p>يعمل الفندق يومياً من 8 صباحاً حتى 8 مساءً، وهنالك فريق متواجد على مدار الساعة للحالات الطارئة.</p>
+        </details>
+        <details>
+          <summary>هل يمكنني زيارة كلبي أثناء الإقامة؟</summary>
+          <p>نعم، الزيارات متاحة بعد التنسيق المسبق للحفاظ على راحة باقي الضيوف.</p>
+        </details>
+        <details>
+          <summary>ما الإجراءات عند وجود حساسية طبية؟</summary>
+          <p>يرجى تزويدنا بمعلومات الحساسية عند الحجز وسنقوم بتوفير الأدوية والمراقبة اللازمة.</p>
+        </details>
+      </section>
+      <button id="scrollTop" class="scroll-top" aria-label="ارجع للأعلى">↑</button>
+
+      <!-- Policies Cards -->
+      <section class="section">
+        <h2 class="section-title">سياسات الفندق</h2>
+        <div class="grid">
+          <div class="card card-pad">
+            <h3>سياسة الإلغاء</h3>
+            <p>يمكن إلغاء الحجز قبل 24 ساعة من موعد الوصول بدون رسوم، بعد ذلك سيتم خصم يوم واحد.</p>
+          </div>
+          <div class="card card-pad">
+            <h3>قواعد السلوك</h3>
+            <p>يُطلب من المالكين إحضار الشهادات الطبية وسنوات التطعيم كاملة، والحفاظ على سلوك هادئ.</p>
+          </div>
+          <div class="card card-pad">
+            <h3>الممتلكات المفقودة</h3>
+            <p>لا نتحمل مسؤولية فقدان الأغراض الشخصية، لكننا نساعد في البحث عند الإبلاغ السريع.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-actions">
+        <a class="btn btn-primary" href="contact.html">احجز الآن</a>
+      </section>
+
+      <footer class="footer">© loving homes</footer>
+    </div>
+  </main>
+
+</body>
+</html>
+
+
